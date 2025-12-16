@@ -11,7 +11,7 @@ hlinfo-MyBatis-Dao是能够在Spring Boot中快速集成使用mybatis的工具�
 
 ### 1.引入pom:
 
->请前往Maven中央库查找最新版本
+>请前往Maven中央库查找最新版本，1.X版本对应spring boot2，2.X版本对应spring boot3
 
 **非SpringBoot工程直接引入：**
 

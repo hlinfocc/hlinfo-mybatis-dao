@@ -3,7 +3,7 @@
   
   <groupId>net.hlinfo</groupId>
   <artifactId>hlinfo-mybatis-dao</artifactId>
-  <version>1.1.7</version>
+  <version>2.0.1</version>
   
   <name>hlinfo-mybatis-dao</name>
   <url>https://github.com/hlinfocc/hlinfo-mybatis-dao</url>
@@ -38,16 +38,16 @@
     </developers>
   
   <properties>
-	  <java.version>1.8</java.version>
+	  <java.version>17</java.version>
 	  <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-	  <maven.compiler.source>1.8</maven.compiler.source>
-	  <maven.compiler.target>1.8</maven.compiler.target>
+	  <maven.compiler.source>${java.version}</maven.compiler.source>
+	  <maven.compiler.target>${java.version}</maven.compiler.target>
 	  <jackson.version>2.19.0</jackson.version>
 	  <fastjson.version>1.2.83_noneautotype</fastjson.version>
-	  <configuration.processor.version>2.7.18</configuration.processor.version>
+	  <configuration.processor.version>3.5.3</configuration.processor.version>
 	  <gson.version>2.13.1</gson.version>
-	  <hlinfo.utils.version>1.0.17</hlinfo.utils.version>
-	  <mybatis-spring-boot-starter.version>2.3.2</mybatis-spring-boot-starter.version>
+	  <hlinfo.utils.version>2.0.7</hlinfo.utils.version>
+	  <mybatis-spring-boot-starter.version>3.0.5</mybatis-spring-boot-starter.version>
   </properties>
   
   <dependencies>
@@ -108,15 +108,17 @@
 		<plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-plugin-plugin</artifactId>
-          <version>3.6.1</version>
+          <version>3.15.2</version>
        </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.14.1</version>
       </plugin>
       <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-source-plugin</artifactId>
+          <version>3.4.0</version>
           <executions>
               <execution>
                   <id>attach-sources</id>
@@ -133,7 +135,7 @@
       <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-javadoc-plugin</artifactId>
-          <version>3.1.0</version>
+          <version>3.12.0</version>
           <configuration>
           		<additionalJOption>-Xdoclint:none</additionalJOption>
           </configuration>
@@ -149,6 +151,7 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.5.4</version>
         <configuration>
             <skipTests>true</skipTests>
         </configuration>
@@ -157,7 +160,7 @@
       <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-gpg-plugin</artifactId>
-          <version>1.6</version>
+          <version>3.2.8</version>
           <executions>
               <execution>
                   <id>sign-artifacts</id>
@@ -172,7 +175,7 @@
       <plugin>
           <groupId>org.sonatype.central</groupId>
           <artifactId>central-publishing-maven-plugin</artifactId>
-          <version>0.7.0</version>
+          <version>0.9.0</version>
           <extensions>true</extensions>
           <configuration>
              <publishingServerId>central</publishingServerId>
@@ -183,7 +186,7 @@
       <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-release-plugin</artifactId>
-          <version>3.0.0-M4</version>
+          <version>3.2.0</version>
       </plugin>
    </plugins>
   </build>
@@ -191,11 +194,11 @@
  	<!-- 这里引入 Settings.xml 中设置的用户名、密码 -->
     <distributionManagement>
         <snapshotRepository>
-            <id>ossrh</id>
+            <id>central</id>
             <url>https://oss.sonatype.org/content/repositories/snapshots</url>
         </snapshotRepository>
         <repository>
-            <id>ossrh</id>
+            <id>central</id>
             <url>https://oss.sonatype.org/service/local/staging/deploy/maven2/</url>
         </repository>
     </distributionManagement>
